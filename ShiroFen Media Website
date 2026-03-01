@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilverFern Media - Shirofen Streams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+            --dark-bg: #1a1510;
+            --fire-orange: #ff6b35;
+            --fairy-blue: #87CEEB;
+            --fairy-pink: #FFB6C1;
+            --text-light: #f4e4c1;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, #0f0c08 0%, #1a1510 50%, #2a1f15 100%);
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 15s infinite;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Fairy Animation */
+        .fairy {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.8;
+        }
+
+        .fairy::before {
+            content: '✦';
+            font-size: 24px;
+            color: var(--fairy-blue);
+            text-shadow: 0 0 20px var(--fairy-blue), 0 0 40px var(--fairy-blue);
+            animation: fairyGlow 2s infinite alternate;
+        }
+
+        .fairy:nth-child(2)::before { color: var(--fairy-pink); text-shadow: 0 0 20px var(--fairy-pink), 0 0 40px var(--fairy-pink); }
+        .fairy:nth-child(3)::before { color: var(--gold); text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold); }
+        .fairy:nth-child(4)::before { color: #98FB98; text-shadow: 0 0 20px #98FB98, 0 0 40px #98FB98; }
+
+        @keyframes fairyGlow {
+            from { opacity: 0.6; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes fairyMove1 {
+            0% { top: 80%; left: 10%; }
+            25% { top: 20%; left: 30%; }
+            50% { top: 60%; left: 70%; }
+            75% { top: 30%; left: 80%; }
+            100% { top: 80%; left: 10%; }
+        }
+
+        @keyframes fairyMove2 {
+            0% { top: 20%; left: 80%; }
+            33% { top: 70%; left: 60%; }
+            66% { top: 40%; left: 20%; }
+            100% { top: 20%; left: 80%; }
+        }
+
+        @keyframes fairyMove3 {
+            0% { top: 50%; left: 50%; }
+            25% { top: 10%; left: 10%; }
+            50% { top: 80%; left: 40%; }
+            75% { top: 30%; left: 90%; }
+            100% { top: 50%; left: 50%; }
+        }
+
+        .fairy:nth-child(1) { animation: fairyMove1 20s infinite linear; }
+        .fairy:nth-child(2) { animation: fairyMove2 25s infinite linear; }
+        .fairy:nth-child(3) { animation: fairyMove3 18s infinite linear; }
+        .fairy:nth-child(4) { animation: fairyMove1 22s infinite linear reverse; }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            letter-spacing: 0.1em;
+            position: relative;
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3)); }
+            to { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--silver);
+            font-style: italic;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .streamer-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--fairy-blue);
+            margin-top: 15px;
+            text-shadow: 0 0 20px rgba(135, 206, 235, 0.5);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            font-family: 'Cinzel', serif;
+            padding: 12px 30px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Sections */
+        section {
+            margin: 60px 0;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--gold), transparent, var(--silver), transparent, var(--gold));
+            border-radius: 20px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        h2::after {
+            content: '✦';
+            display: block;
+            font-size: 1rem;
+            color: var(--silver);
+            margin-top: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+            margin: 30px auto;
+            display: block;
+            position: relative;
+        }
+
+        .game-highlight {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 215, 0, 0.2));
+            padding: 20px 40px;
+            border-radius: 15px;
+            border: 2px solid var(--fire-orange);
+            margin: 20px 0;
+        }
+
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--fire-orange);
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Schedule Section */
+        .schedule-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .schedule-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .schedule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .schedule-card:hover::before {
+            opacity: 1;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+            border-color: var(--fairy-blue);
+        }
+
+        .day-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .time {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #ff0000;
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Social Links */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text-light);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        .social-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .social-card.twitch { border-color: #9146FF; }
+        .social-card.discord { border-color: #5865F2; }
+        .social-card.youtube { border-color: #FF0000; }
+        .social-card.tiktok { border-color: #ff0050; }
+
+        .social-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .social-card.twitch:hover { background: rgba(145, 70, 255, 0.2); box-shadow: 0 10px 30px rgba(145, 70, 255, 0.3); }
+        .social-card.discord:hover { background: rgba(88, 101, 242, 0.2); box-shadow: 0 10px 30px rgba(88, 101, 242, 0.3); }
+        .social-card.youtube:hover { background: rgba(255, 0, 0, 0.2); box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3); }
+        .social-card.tiktok:hover { background: rgba(255, 0, 80, 0.2); box-shadow: 0 10px 30px rgba(255, 0, 80, 0.3); }
+
+        .social-icon {
+            font-size: 2rem;
+        }
+
+        .social-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        .highlight-text {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+
+        .footer-fairy {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .copyright {
+            color: var(--silver);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .schedule-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 25px;
+            }
+            
+            .hero-image {
+                height: 250px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--silver);
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-container"></div>
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- Floating Fairies -->
+    <div class="fairy"></div>
+    <div class="fairy"></div>
+    <div class="fairy"></div>
+    <div class="fairy"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="fade-in">
+            <div class="logo-container">
+                <h1 class="logo-text">SilverFern Media</h1>
+            </div>
+            <p class="subtitle">Where Magic Meets Gaming</p>
+            <div class="streamer-name">✦ Shirofen ✦</div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="fade-in">
+            <a href="#home" class="nav-btn">Home</a>
+            <a href="#schedule" class="nav-btn">Schedule</a>
+            <a href="#connect" class="nav-btn">Connect</a>
+            <a href="#about" class="nav-btn">About</a>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero fade-in">
+            <h2>Welcome to the Realm</h2>
+            <div class="about-content">
+                <p>Step into a world of enchantment and epic battles! Join <span class="highlight-text">Shirofen</span> as they master the champions of the Realm in <span class="highlight-text">Paladins</span>. Experience magical gameplay, strategic combat, and a community woven together by the threads of friendship and competition.</p>
+            </div>
+            
+            <div class="game-highlight">
+                <div class="game-title">⚔️ Paladins ⚔️</div>
+                <p style="margin-top: 10px; font-style: italic;">Champions of the Realm</p>
+            </div>
+
+            <img src="/mnt/kimi/upload/1000018142.png" alt="SilverFern Media Magical Scene" class="hero-image">
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="schedule" class="fade-in">
+            <h2>Streaming Schedule</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem;">Join the adventure on these magical evenings</p>
+            
+            <div class="schedule-container">
+                <div class="schedule-card">
+                    <div class="day-name">Monday</div>
+                    <div class="time">8:30 PM <span class="live-indicator"></span></div>
+                    <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">Start the week with magic</p>
+                </div>
+                
+                <div class="schedule-card">
+                    <div class="day-name">Wednesday</div>
+                    <div class="time">8:30 PM <span class="live-indicator"></span></div>
+                    <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">Mid-week champion mastery</p>
+                </div>
+                
+                <div class="schedule-card">
+                    <div class="day-name">Friday</div>
+                    <div class="time">8:30 PM <span class="live-indicator"></span></div>
+                    <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">Weekend warrior sessions</p>
+                </div>
+                
+                <div class="schedule-card">
+                    <div class="day-name">Saturday</div>
+                    <div class="time">8:30 PM <span class="live-indicator"></span></div>
+                    <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">Epic weekend battles</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(255, 215, 0, 0.1); border-radius: 10px; border: 1px solid var(--gold);">
+                <p style="font-size: 1.1rem;">🕐 All times are in your local timezone</p>
+                <p style="margin-top: 10px; opacity: 0.8;">Don't miss a moment - follow to get notified when we go live!</p>
+            </div>
+        </section>
+
+        <!-- Social Links Section -->
+        <section id="connect" class="fade-in">
+            <h2>Join the Community</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem;">Connect with fellow adventurers across the realms</p>
+            
+            <div class="social-grid">
+                <a href="https://twitch.tv/shirofen" target="_blank" class="social-card twitch">
+                    <span class="social-icon">📺</span>
+                    <span class="social-name">Twitch</span>
+                </a>
+                
+                <a href="https://discord.gg/silverfern" target="_blank" class="social-card discord">
+                    <span class="social-icon">💬</span>
+                    <span class="social-name">Discord</span>
+                </a>
+                
+                <a href="https://youtube.com/@shirofen" target="_blank" class="social-card youtube">
+                    <span class="social-icon">▶️</span>
+                    <span class="social-name">YouTube</span>
+                </a>
+                
+                <a href="https://tiktok.com/@shirofen" target="_blank" class="social-card tiktok">
+                    <span class="social-icon">🎵</span>
+                    <span class="social-name">TikTok</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="fade-in">
+            <h2>About SilverFern Media</h2>
+            <div class="about-content">
+                <p>SilverFern Media is a magical corner of the internet where gaming meets storytelling. Led by <span class="highlight-text">Shirofen</span>, we specialize in creating enchanting content centered around <span class="highlight-text">Paladins</span> - the free-to-play hero shooter that combines fantasy and strategy.</p>
+                
+                <p style="margin-top: 20px;">Whether you're here to learn new strategies, enjoy casual gameplay, or simply be part of a welcoming community of fairy-light enthusiasts, you've found your home. Our streams feature:</p>
+                
+                <div style="margin-top: 30px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;">
+                        ✦ High-level Paladins gameplay and champion guides
+                    </div>
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;">
+                        ✦ Interactive community events and custom games
+                    </div>
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;">
+                        ✦ Magical atmosphere with fairy-tale aesthetics
+                    </div>
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;">
+                        ✦ Positive vibes and inclusive community
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-fairy">🧚‍♀️ ✨ 🧚‍♂️</div>
+            <p class="copyright">© 2026 SilverFern Media. All rights reserved. | Powered by Magic and Paladins</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.6;">"May your aim be true and your magic be strong"</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Live status check (simulated)
+        function checkLiveStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            
+            // Check if it's a stream day (Mon=1, Wed=3, Fri=5, Sat=6) and around 8:30 PM (20:30)
+            const isStreamDay = [1, 3, 5, 6].includes(day);
+            const isStreamTime = hour === 20 && minute >= 30 || hour === 21 && minute <= 30;
+            
+            const indicators = document.querySelectorAll('.live-indicator');
+            indicators.forEach(indicator => {
+                if (isStreamDay && isStreamTime) {
+                    indicator.style.background = '#00ff00';
+                    indicator.style.boxShadow = '0 0 10px #00ff00';
+                } else {
+                    indicator.style.background = '#ff0000';
+                    indicator.style.boxShadow = '0 0 10px #ff0000';
+                }
+            });
+        }
+
+        checkLiveStatus();
+        setInterval(checkLiveStatus, 60000); // Check every minute
+
+        // Parallax effect for background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.bg-container');
+            parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Mouse trail effect
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Create sparkles occasionally
+            if (Math.random() > 0.95) {
+                createSparkle(mouseX, mouseY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.width = '4px';
+            sparkle.style.height = '4px';
+            sparkle.style.background = 'var(--gold)';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.boxShadow = '0 0 10px var(--gold)';
+            sparkle.style.animation = 'fadeOut 1s forwards';
+            sparkle.style.zIndex = '9999';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                0% { opacity: 1; transform: scale(1); }
+                100% { opacity: 0; transform: scale(0) translateY(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilverFern Media - Shirofen Streams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+            --dark-bg: #1a1510;
+            --fire-orange: #ff6b35;
+            --fairy-blue: #87CEEB;
+            --fairy-pink: #FFB6C1;
+            --text-light: #f4e4c1;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, #0f0c08 0%, #1a1510 50%, #2a1f15 100%);
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 15s infinite;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Fairy Animation */
+        .fairy {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.8;
+        }
+
+        .fairy::before {
+            content: '✦';
+            font-size: 24px;
+            color: var(--fairy-blue);
+            text-shadow: 0 0 20px var(--fairy-blue), 0 0 40px var(--fairy-blue);
+            animation: fairyGlow 2s infinite alternate;
+        }
+
+        .fairy:nth-child(2)::before { color: var(--fairy-pink); text-shadow: 0 0 20px var(--fairy-pink), 0 0 40px var(--fairy-pink); }
+        .fairy:nth-child(3)::before { color: var(--gold); text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold); }
+        .fairy:nth-child(4)::before { color: #98FB98; text-shadow: 0 0 20px #98FB98, 0 0 40px #98FB98; }
+
+        @keyframes fairyGlow {
+            from { opacity: 0.6; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes fairyMove1 {
+            0% { top: 80%; left: 10%; }
+            25% { top: 20%; left: 30%; }
+            50% { top: 60%; left: 70%; }
+            75% { top: 30%; left: 80%; }
+            100% { top: 80%; left: 10%; }
+        }
+
+        @keyframes fairyMove2 {
+            0% { top: 20%; left: 80%; }
+            33% { top: 70%; left: 60%; }
+            66% { top: 40%; left: 20%; }
+            100% { top: 20%; left: 80%; }
+        }
+
+        @keyframes fairyMove3 {
+            0% { top: 50%; left: 50%; }
+            25% { top: 10%; left: 10%; }
+            50% { top: 80%; left: 40%; }
+            75% { top: 30%; left: 90%; }
+            100% { top: 50%; left: 50%; }
+        }
+
+        .fairy:nth-child(1) { animation: fairyMove1 20s infinite linear; }
+        .fairy:nth-child(2) { animation: fairyMove2 25s infinite linear; }
+        .fairy:nth-child(3) { animation: fairyMove3 18s infinite linear; }
+        .fairy:nth-child(4) { animation: fairyMove1 22s infinite linear reverse; }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            letter-spacing: 0.1em;
+            position: relative;
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3)); }
+            to { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--silver);
+            font-style: italic;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .streamer-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--fairy-blue);
+            margin-top: 15px;
+            text-shadow: 0 0 20px rgba(135, 206, 235, 0.5);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            font-family: 'Cinzel', serif;
+            padding: 12px 30px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Sections */
+        section {
+            margin: 60px 0;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--gold), transparent, var(--silver), transparent, var(--gold));
+            border-radius: 20px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        h2::after {
+            content: '✦';
+            display: block;
+            font-size: 1rem;
+            color: var(--silver);
+            margin-top: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+            margin: 30px auto;
+            display: block;
+            position: relative;
+        }
+
+        .game-highlight {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 215, 0, 0.2));
+            padding: 20px 40px;
+            border-radius: 15px;
+            border: 2px solid var(--fire-orange);
+            margin: 20px 0;
+        }
+
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--fire-orange);
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Schedule Section */
+        .schedule-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .schedule-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .schedule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .schedule-card:hover::before {
+            opacity: 1;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+            border-color: var(--fairy-blue);
+        }
+
+        .day-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .time {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #ff0000;
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Social Links */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text-light);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        .social-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .social-card.twitch { border-color: #9146FF; }
+        .social-card.discord { border-color: #5865F2; }
+        .social-card.youtube { border-color: #FF0000; }
+        .social-card.tiktok { border-color: #ff0050; }
+
+        .social-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .social-card.twitch:hover { background: rgba(145, 70, 255, 0.2); box-shadow: 0 10px 30px rgba(145, 70, 255, 0.3); }
+        .social-card.discord:hover { background: rgba(88, 101, 242, 0.2); box-shadow: 0 10px 30px rgba(88, 101, 242, 0.3); }
+        .social-card.youtube:hover { background: rgba(255, 0, 0, 0.2); box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3); }
+        .social-card.tiktok:hover { background: rgba(255, 0, 80, 0.2); box-shadow: 0 10px 30px rgba(255, 0, 80, 0.3); }
+
+        .social-icon {
+            font-size: 2rem;
+        }
+
+        .social-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        .highlight-text {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+
+        .footer-fairy {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .copyright {
+            color: var(--silver);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .schedule-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 25px;
+            }
+            
+            .hero-image {
+                height: 250px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--silver);
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-container"></div>
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- Floating Fairies -->
+    <div class="fairy"></div>
+    <div class="fairy"></div>
+    <div class="fairy"></div>
+    <div class="fairy"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="fade-in">
+            <div class="logo-container">
+                <h1 class="logo-text">SilverFern Media</h1>
+            </div>
+            <p class="subtitle">Where Magic Meets Gaming</p>
+            <div class="streamer-name">✦ Shirofen ✦</div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="fade-in">
+            <a href="#home" class="nav-btn">Home</a>
+            <a href="#schedule" class="nav-btn">Schedule</a>
+            <a href="#connect" class="nav-btn">Connect</a>
+            <a href="#about" class="nav-btn">About</a>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero fade-in">
+            <h2>Welcome to the Realm</h2>
+            <div class="about-content">
+                <p>Step into a world of enchantment and epic battles! Join <span class="highlight-text">Shirofen</span> as they master the champions of the Realm in <span class="highlight-text">Paladins</span>. Experience magical gameplay, strategic combat, and a community woven together by the threads of friendship and competition.</p>
+            </div>
+            
+            <div class="game-highlight">
+                <div class="game-title">⚔️ Paladins ⚔️</div>
+                <p style="margin-top: 10px; font-style: italic;">Champions of the Realm</p>
+            </div>
+
+            <img src="/mnt/kimi/upload/1000018142.png" alt="SilverFern Media Magical Scene" class="hero-image">
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="schedule" class="fade-in">
+            <h2>Streaming Schedule</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem;">Join the adventure on these magical evenings</p>
+            
+            <div class="schedule-container">
+                <div class="schedule-card">
+                    <div class="day-name">Monday</div>
+                    <div class="time">8:30 PM <span class="live-indicator"></span></div>
+                    <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">Start the week with magic</p>
+                </div>
+                
+                <div class="schedule-card">
+                    <div class="day-name">Wednesday</div>
+                    <div class="time">8:30 PM <span class="live-indicator"></span></div>
+                    <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">Mid-week champion mastery</p>
+                </div>
+                
+                <div class="schedule-card">
+                    <div class="day-name">Friday</div>
+                    <div class="time">8:30 PM <span class="live-indicator"></span></div>
+                    <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">Weekend warrior sessions</p>
+                </div>
+                
+                <div class="schedule-card">
+                    <div class="day-name">Saturday</div>
+                    <div class="time">8:30 PM <span class="live-indicator"></span></div>
+                    <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">Epic weekend battles</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(255, 215, 0, 0.1); border-radius: 10px; border: 1px solid var(--gold);">
+                <p style="font-size: 1.1rem;">🕐 All times are in your local timezone</p>
+                <p style="margin-top: 10px; opacity: 0.8;">Don't miss a moment - follow to get notified when we go live!</p>
+            </div>
+        </section>
+
+        <!-- Social Links Section -->
+        <section id="connect" class="fade-in">
+            <h2>Join the Community</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem;">Connect with fellow adventurers across the realms</p>
+            
+            <div class="social-grid">
+                <a href="https://twitch.tv/shirofen" target="_blank" class="social-card twitch">
+                    <span class="social-icon">📺</span>
+                    <span class="social-name">Twitch</span>
+                </a>
+                
+                <a href="https://discord.gg/silverfern" target="_blank" class="social-card discord">
+                    <span class="social-icon">💬</span>
+                    <span class="social-name">Discord</span>
+                </a>
+                
+                <a href="https://youtube.com/@shirofen" target="_blank" class="social-card youtube">
+                    <span class="social-icon">▶️</span>
+                    <span class="social-name">YouTube</span>
+                </a>
+                
+                <a href="https://tiktok.com/@shirofen" target="_blank" class="social-card tiktok">
+                    <span class="social-icon">🎵</span>
+                    <span class="social-name">TikTok</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="fade-in">
+            <h2>About SilverFern Media</h2>
+            <div class="about-content">
+                <p>SilverFern Media is a magical corner of the internet where gaming meets storytelling. Led by <span class="highlight-text">Shirofen</span>, we specialize in creating enchanting content centered around <span class="highlight-text">Paladins</span> - the free-to-play hero shooter that combines fantasy and strategy.</p>
+                
+                <p style="margin-top: 20px;">Whether you're here to learn new strategies, enjoy casual gameplay, or simply be part of a welcoming community of fairy-light enthusiasts, you've found your home. Our streams feature:</p>
+                
+                <div style="margin-top: 30px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;">
+                        ✦ High-level Paladins gameplay and champion guides
+                    </div>
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;">
+                        ✦ Interactive community events and custom games
+                    </div>
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;">
+                        ✦ Magical atmosphere with fairy-tale aesthetics
+                    </div>
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;">
+                        ✦ Positive vibes and inclusive community
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-fairy">🧚‍♀️ ✨ 🧚‍♂️</div>
+            <p class="copyright">© 2026 SilverFern Media. All rights reserved. | Powered by Magic and Paladins</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.6;">"May your aim be true and your magic be strong"</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Live status check (simulated)
+        function checkLiveStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            
+            // Check if it's a stream day (Mon=1, Wed=3, Fri=5, Sat=6) and around 8:30 PM (20:30)
+            const isStreamDay = [1, 3, 5, 6].includes(day);
+            const isStreamTime = hour === 20 && minute >= 30 || hour === 21 && minute <= 30;
+            
+            const indicators = document.querySelectorAll('.live-indicator');
+            indicators.forEach(indicator => {
+                if (isStreamDay && isStreamTime) {
+                    indicator.style.background = '#00ff00';
+                    indicator.style.boxShadow = '0 0 10px #00ff00';
+                } else {
+                    indicator.style.background = '#ff0000';
+                    indicator.style.boxShadow = '0 0 10px #ff0000';
+                }
+            });
+        }
+
+        checkLiveStatus();
+        setInterval(checkLiveStatus, 60000); // Check every minute
+
+        // Parallax effect for background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.bg-container');
+            parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Mouse trail effect
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Create sparkles occasionally
+            if (Math.random() > 0.95) {
+                createSparkle(mouseX, mouseY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.width = '4px';
+            sparkle.style.height = '4px';
+            sparkle.style.background = 'var(--gold)';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.boxShadow = '0 0 10px var(--gold)';
+            sparkle.style.animation = 'fadeOut 1s forwards';
+            sparkle.style.zIndex = '9999';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                0% { opacity: 1; transform: scale(1); }
+                100% { opacity: 0; transform: scale(0) translateY(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
